@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Entrar na sala - Horizon Place</title><script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(#0b1d3a,#ff8a3d);min-height:100vh;color:#fff;display:flex;justify-content:center}
+main{width:100%;max-width:480px;padding:20px;display:flex;flex-direction:column;gap:14px}
+h1{text-align:center;margin:10px 0 0}p.s{text-align:center;margin:0;opacity:.85}
+.card{background:#ffffff22;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+button,input{font-size:16px;padding:12px;border-radius:10px;border:0}
+button{background:#fff;color:#0b1d3a;font-weight:700}input{color:#000;text-align:center;letter-spacing:4px}
+#qr{background:#fff;border-radius:12px;padding:10px;align-self:center;display:none}
+#qr img{display:block;width:220px;height:220px}
+#code{font-size:32px;text-align:center;letter-spacing:8px;font-weight:700}
+.t{text-align:center;font-size:14px;opacity:.9;margin:0}
+#chat{display:none;flex-direction:column;gap:10px}
+#log{background:#00000033;border-radius:14px;height:50vh;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:6px}
+.m{padding:8px 12px;border-radius:12px;max-width:80%;word-break:break-word}
+.me{background:#fff;color:#0b1d3a;align-self:flex-end}.ot{background:#0b1d3a;align-self:flex-start}
+#row{display:flex;gap:8px}#row input{flex:1;text-align:left;letter-spacing:0}#st{text-align:center;font-size:14px}</style></head><body><main><h1>🌅 Entrar na sala</h1><p class="s">Digite o código que aparece no outro celular.</p>
+<div id="home" class="card"><input id="inp" placeholder="000000" maxlength="6" inputmode="numeric">
+<button onclick="entrar($('inp').value)">Entrar na sala</button></div><div id="st"></div><div id="chat"><div id="log"></div><div id="row"><input id="msg" placeholder="Mensagem"><button onclick="enviar()">Enviar</button></div></div><script>let peer,conn;const $=i=>document.getElementById(i);
+const st=t=>$('st').textContent=t;
+function add(t,c){const d=document.createElement('div');d.className='m '+c;d.textContent=t;$('log').appendChild(d);$('log').scrollTop=1e9}
+function pronto(c){conn=c;c.on('open',()=>{$('home').style.display='none';$('chat').style.display='flex';st('Conectado ✅')});
+c.on('data',d=>add(d,'ot'));c.on('close',()=>st('Conexão encerrada'))}
+function enviar(){const t=$('msg').value.trim();if(!t||!conn)return;conn.send(t);add(t,'me');$('msg').value=''}
+$('msg').addEventListener('keydown',e=>{if(e.key==='Enter')enviar()});
+function entrar(n){n=(n||'').trim();if(!n)return;if(peer)peer.destroy();
+peer=new Peer();peer.on('open',()=>{st('Conectando...');pronto(peer.connect('horizonplace-'+n))});
+peer.on('error',e=>st(e.type==='peer-unavailable'?'Código não encontrado. Confira e tente de novo.':'Erro: '+e.type))}
+</script></main></body></html>
